@@ -151,7 +151,9 @@ export class StreamingTranscriber {
       const url = this.connectionUrl();
 
       if (this.token) {
-        this.socket = polyfillWebSocketFactory(url.toString());
+        this.socket = polyfillWebSocketFactory(url.toString(), {
+          rejectUnauthorized: false,
+        });
       } else {
         if (conditions.browser) {
           console.warn(
@@ -162,6 +164,7 @@ Learn more at https://github.com/AssemblyAI/assemblyai-node-sdk/blob/main/docs/c
 
         this.socket = polyfillWebSocketFactory(url.toString(), {
           headers: { Authorization: this.apiKey },
+          rejectUnauthorized: false,
         });
       }
 
